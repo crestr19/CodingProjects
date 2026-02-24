@@ -67,8 +67,11 @@ class App:
     def __init__(self, root):
         self.root = root
         root.title("CapCut Subtitle Tool")
-        root.resizable(False, False)
+        root.resizable(True, True)
+        root.minsize(500, 450)
         root.configure(bg=BG)
+        root.columnconfigure(0, weight=1)
+        root.rowconfigure(0, weight=1)
 
         self.file_path = ""
         self._configure_styles()
@@ -168,6 +171,8 @@ class App:
         # Main container with padding
         container = ttk.Frame(self.root, padding=16)
         container.grid(row=0, column=0, sticky="nsew")
+        container.columnconfigure(0, weight=1)
+        container.rowconfigure(6, weight=1)  # Log area row expands
 
         # Title
         title = tk.Label(
@@ -266,6 +271,7 @@ class App:
         frame_log = ttk.LabelFrame(container, text="  Log  ", style="Card.TLabelframe")
         frame_log.grid(row=6, column=0, sticky="nsew", pady=(0, 0))
         frame_log.columnconfigure(0, weight=1)
+        frame_log.rowconfigure(0, weight=1)
 
         self.log_text = tk.Text(
             frame_log, height=12, width=65, state="disabled", wrap="word",
